@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{livro.nome}}</title>
+</head>
+<body>
+    <h1>Detalhes de {{ livro.nome}}</h1>
+    <p> <strong>Nome:</strong>{{livro.nome|default:"Não informado"}}</p>
+    <p> <strong>Autor:</strong>{{livro.autor|default:"Não informado"}}</p>
+    <p> <strong>Ano_publicacao:</strong>{{livro.ano|default:"Não informado"|date:"d/m/Y"}}</p>
+    <p> <strong>Sinopse:</strong>{{livro.sinopse|default:"Não informado"}}</p>
+
+
+    <a href="{% url 'livros:livro_editar' livro.pk %}">Editar</a>
+    <a href="{% url 'livros:livro_excluir' livro.pk %}">Excluir</a>
+    <a href="{% url 'livros:livro_lista' %}">Voltar</a>
+
+</body>
+</html>
